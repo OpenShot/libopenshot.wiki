@@ -117,7 +117,7 @@ mkdir build
 cd build
 cmake -d -G "Unix Makefiles" -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_C_COMPILER=clang ../   (CLang must be used due to GNU incompatible Objective-C code in some of the Apple frameworks)
 make
-sudo make install
+make install
 ./src/openshot-audio-test-sound  (This should play a test sound)
 ```
 
