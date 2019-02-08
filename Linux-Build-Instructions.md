@@ -86,3 +86,83 @@ The source code is divided up into the following folders.
 
 * ### thirdparty/
    * This folder contains code not written by the OpenShot team. For example, jsoncpp, an open-source JSON parser.
+
+## Install Dependencies
+
+In order to actually compile libopenshot, we need to install some dependencies on your system. The easiest way to accomplish this is with our Daily PPA. A PPA is an unofficial Ubuntu repository, which has our software packages available to download and install.
+
+```
+   sudo add-apt-repository ppa:openshot.developers/libopenshot-daily
+   sudo apt-get update
+   sudo apt-get install openshot-qt \
+                        cmake \
+                        libx11-dev \
+                        libasound2-dev \
+                        libavcodec-dev \
+                        libavdevice-dev \
+                        libavfilter-dev \
+                        libavformat-dev \
+                        libavresample-dev \
+                        libavutil-dev \
+                        libfdk-aac-dev \
+                        libfreetype6-dev \
+                        libjsoncpp-dev \
+                        libmagick++-dev \
+                        libopenshot-audio-dev \
+                        libswscale-dev \
+                        libunittest++-dev \
+                        libxcursor-dev \
+                        libxinerama-dev \
+                        libxrandr-dev \
+                        libzmq3-dev \
+                        pkg-config \
+                        python3-dev \
+                        qtbase5-dev \
+                        qtmultimedia5-dev \
+                        swig
+```
+
+## Linux Build Instructions
+Run the following commands to compile libopenshot:
+
+```
+cd [libopenshot repo directory]
+mkdir -p build
+cd build
+cmake ../
+make
+```
+
+If you are missing any dependencies for libopenshot, you might receive error messages at this point.  Just install the missing packages (usually with a -dev suffix), and run the above commands again.  Repeat until no error messages are displayed, and the build process completes. Also, if you manually install Qt 5, you might need to specify the location for cmake:
+
+```
+cmake -DCMAKE_PREFIX_PATH=/qt5_path/qt5/5.2.0/ ../
+```
+
+To run all unit tests (and verify everything is working correctly), launch a terminal, and enter:
+
+```
+make test
+```
+
+To auto-generate documentation for libopenshot, launch a terminal, and enter:
+
+```
+make doc
+```
+
+This will use doxygen to generate a folder of HTML files, with all classes and methods documented. The folder is located at **build/doc/html/**. Once libopenshot has been successfully built, we need to install it (i.e. copy it to the correct folder, so other libraries can find it).
+
+```
+make install
+```
+
+This will copy the binary files to /usr/local/lib/, and the header files to /usr/local/include/openshot/...  This is where other projects will look for the libopenshot files when building. Python 3 bindings are also installed at this point. let's verify the python bindings work:
+
+```
+python3
+>>> import openshot
+```
+
+If no errors are displayed, you have successfully compiled and installed libopenshot on your system. Congratulations and be sure to read our wiki on [Becoming an OpenShot Developer](https://github.com/OpenShot/openshot-qt/wiki/Become-a-Developer)! Welcome to the OpenShot developer community! We would love to meet you!
+
