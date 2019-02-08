@@ -54,6 +54,20 @@ The following libraries are required to build libopenshot.  Instructions on how 
   * http://openmp.org/wp/ `(Compiler Flag)`
   * If your compiler supports this flag (GCC, Clang, and most other compilers), it provides libopenshot with easy methods of using parallel programming techniques to improve performance and take advantage of multi-core processors.
 
+## CMake Flags (Optional)
+There are many different build flags that can be passed to cmake to adjust how libopenshot is compiled. Some of these flags might be required when compiling on certain OSes, just depending on how your build environment is setup. To add a build flag, follow this general syntax:  $ cmake -DMAGICKCORE_HDRI_ENABLE=1 -DENABLE_TESTS=1 ../
+
+* MAGICKCORE_HDRI_ENABLE (default 0)
+* MAGICKCORE_QUANTUM_DEPTH (default 0)
+* OPENSHOT_IMAGEMAGICK_COMPATIBILITY (default 0)
+* DISABLE_TESTS (default 0)
+* CMAKE_PREFIX_PATH (`/location/to/missing/library/`)
+* PYTHON_INCLUDE_DIR (`/location/to/python/include/`)
+* PYTHON_LIBRARY (`/location/to/python/lib.a`)
+* PYTHON_FRAMEWORKS (`/usr/local/Cellar/python3/3.3.2/Frameworks/Python.framework/`)
+* CMAKE_CXX_COMPILER (`/location/to/mingw/g++`)
+* CMAKE_C_COMPILER (`/location/to/mingw/gcc`)
+
 ## Obtaining Source Code
 
 The first step in installing libopenshot is to obtain the most recent source code. The source code is available on [GitHub](https://github.com/OpenShot/libopenshot). Use the following command to obtain the latest libopenshot source code.
@@ -139,7 +153,7 @@ make
 
 If you are missing any dependencies for libopenshot, you will receive error messages at this point.  Just install the missing dependencies, and run the above commands again.  Repeat until no error messages are displayed and the build process completes.
 
-Also, if you are having trouble building, please see the CMake Flags section below, as it might provide a solution for finding a missing folder path, missing Python 3 library, etc...
+Also, if you are having trouble building, please see the CMake Flags section above, as it might provide a solution for finding a missing folder path, missing Python 3 library, etc...
 
 To run all unit tests (and verify everything is working correctly), launch a terminal, and enter:
 
