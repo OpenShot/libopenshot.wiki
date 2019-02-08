@@ -60,9 +60,10 @@ The first step in installing libopenshot is to obtain the most recent source cod
 
 ```
 git clone https://github.com/OpenShot/libopenshot.git
+git clone https://github.com/OpenShot/libopenshot-audio.git
 ```
 
-## Folder Structure
+## Folder Structure (libopenshot)
 
 The source code is divided up into the following folders.
 
@@ -89,55 +90,56 @@ The source code is divided up into the following folders.
 
 ## Install Dependencies
 
-In order to actually compile libopenshot, we need to install some dependencies on your system. The easiest way to accomplish this is with our Daily PPA. A PPA is an unofficial Ubuntu repository, which has our software packages available to download and install.
+In order to actually compile libopenshot and libopenshot-audio, we need to install some dependencies on your system. Most packages needed by libopenshot can be installed easily with Homebrew. However, first install Xcode with the following options ("UNIX Development", "System Tools", "Command Line Tools", or "Command Line Support"). Be sure to refresh your list of Homebrew packages with the “brew update” command.
+
+**NOTE:** Homebrew seems to work much better for most users (compared to MacPorts), so I am going to focus on brew for this guide.
+
+Install the following packages using the Homebrew package installer (http://brew.sh/). Pay close attention to any warnings or errors during these brew installs. NOTE: You might have some conflicting libraries in your /usr/local/ folders, so follow the directions from brew if these are detected.
 
 ```
-   sudo add-apt-repository ppa:openshot.developers/libopenshot-daily
-   sudo apt-get update
-   sudo apt-get install openshot-qt \
-                        cmake \
-                        libx11-dev \
-                        libasound2-dev \
-                        libavcodec-dev \
-                        libavdevice-dev \
-                        libavfilter-dev \
-                        libavformat-dev \
-                        libavresample-dev \
-                        libavutil-dev \
-                        libfdk-aac-dev \
-                        libfreetype6-dev \
-                        libjsoncpp-dev \
-                        libmagick++-dev \
-                        libopenshot-audio-dev \
-                        libswscale-dev \
-                        libunittest++-dev \
-                        libxcursor-dev \
-                        libxinerama-dev \
-                        libxrandr-dev \
-                        libzmq3-dev \
-                        pkg-config \
-                        python3-dev \
-                        qtbase5-dev \
-                        qtmultimedia5-dev \
-                        swig
+brew install gcc48 --enable-all-languages
+brew install ffmpeg
+brew install librsvg
+brew install swig
+brew install doxygen
+brew install unittest-cpp --cc=gcc-4.8. You must specify the c++ compiler with the --cc flag to be 4.7 or 4.8.
+brew install qt5
+brew install cmake
+brew install zeromq
 ```
 
-## Mac Build Instructions
-Run the following commands to compile libopenshot:
+## Mac Build Instructions (libopenshot-audio)
+Since libopenshot-audio is not available in a Homebrew or MacPorts package, we need to go through a few additional steps to manually build and install it. Launch a terminal and enter:
 
 ```
-cd [libopenshot repo directory]
-mkdir -p build
+cd [libopenshot-audio repo folder]
+mkdir build
 cd build
-cmake ../
+cmake -d -G "Unix Makefiles" -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_C_COMPILER=clang ../   (CLang must be used due to GNU incompatible Objective-C code in some of the Apple frameworks)
+make
+sudo make install
+./src/openshot-audio-test-sound  (This should play a test sound)
+```
+
+## Mac Build Instructions (libopenshot)
+Run the following commands to build libopenshot:
+
+```
+$ cd [libopenshot repo folder]
+$ mkdir build
+$ cd build
+$ cmake -G "Unix Makefiles"  -DCMAKE_CXX_COMPILER=/usr/local/opt/gcc48/bin/g++-4.8 -DCMAKE_C_COMPILER=/usr/local/opt/gcc48/bin/gcc-4.8 -DCMAKE_PREFIX_PATH=/usr/local/Cellar/qt5/5.4.2/ -DPYTHON_INCLUDE_DIR=/usr/local/Cellar/python3/3.3.2/Frameworks/Python.framework/Versions/3.3/include/python3.3m/ -DPYTHON_LIBRARY=/usr/local/Cellar/python3/3.3.2/Frameworks/Python.framework/Versions/3.3/lib/libpython3.3.dylib -DPython_FRAMEWORKS=/usr/local/Cellar/python3/3.3.2/Frameworks/Python.framework/ ../ -D"CMAKE_BUILD_TYPE:STRING=Debug"
+```
+
+The extra arguments on the cmake command make sure the compiler will be gcc4.8 and that cmake knows where to look for the Qt header files and Python library. Double check these file paths, as yours will likely be different.
+
+```
 make
 ```
 
-If you are missing any dependencies for libopenshot, you might receive error messages at this point.  Just install the missing packages (usually with a -dev suffix), and run the above commands again.  Repeat until no error messages are displayed, and the build process completes. Also, if you manually install Qt 5, you might need to specify the location for cmake:
+If you are missing any dependencies for libopenshot, you will receive error messages at this point.  Just install the missing dependencies, and run the above commands again.  Repeat until no error messages are displayed and the build process completes.
 
-```
-cmake -DCMAKE_PREFIX_PATH=/qt5_path/qt5/5.2.0/ ../
-```
+Also, if you are having trouble building, please see the CMake Flags section below, as it might provide a solution for finding a missing folder path, missing Python 3 library, etc...
 
 To run all unit tests (and verify everything is working correctly), launch a terminal, and enter:
 
@@ -145,22 +147,22 @@ To run all unit tests (and verify everything is working correctly), launch a ter
 make test
 ```
 
-To auto-generate documentation for libopenshot, launch a terminal, and enter:
+To auto-generate the documentation for libopenshot, launch a terminal, and enter:
 
 ```
 make doc
 ```
 
-This will use doxygen to generate a folder of HTML files, with all classes and methods documented. The folder is located at **build/doc/html/**. Once libopenshot has been successfully built, we need to install it (i.e. copy it to the correct folder, so other libraries can find it).
+This will use doxygen to generate a folder of HTML files, with all classes and methods documented. The folder is located at build/doc/html/. Once libopenshot has been successfully built, we need to install it (i.e. copy it to the correct folder, so other libraries can find it).
 
 ```
 make install
 ```
 
-This will copy the binary files to /usr/local/lib/, and the header files to /usr/local/include/openshot/...  This is where other projects will look for the libopenshot files when building. Python 3 bindings are also installed at this point. let's verify the python bindings work:
+This should copy the binary files to /usr/local/lib/, and the header files to /usr/local/include/openshot/...  This is where other projects will look for the libopenshot files when building. Python 3 bindings are also installed at this point. let's verify the python bindings work:
 
 ```
-python3
+python3 (or python)
 >>> import openshot
 ```
 
