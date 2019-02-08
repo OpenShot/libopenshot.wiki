@@ -1,0 +1,1 @@
+Want to make some OpenShot friends and join our open-source team? Please send me an email (hello@openshot.org) and introduce yourself! All volunteers are welcome, regardless of skills and/or skill level. **Let's build something amazing!**
