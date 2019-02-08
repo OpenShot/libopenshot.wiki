@@ -61,3 +61,28 @@ The first step in installing libopenshot is to obtain the most recent source cod
 ```
 git clone https://github.com/OpenShot/libopenshot.git
 ```
+
+## Folder Structure
+
+The source code is divided up into the following folders.
+
+* ### build/
+   * This folder needs to be manually created, and is used by cmake to store the temporary build files, such as makefiles, as well as the final binaries (library and test executables).
+
+* ### cmake/
+   * This folder contains custom modules not included by default in cmake, used to find dependency libraries and headers and determine if these libraries are installed.
+
+* ### doc/
+   * This folder contains documentation and related files, such as logos and images required by the doxygen auto-generated documentation.
+
+* ### include/
+   * This folder contains all headers (*.h) used by libopenshot.
+
+* ### src/
+   * This folder contains all source code (*.cpp) used by libopenshot.
+
+* ### tests/
+   * This folder contains all unit test code.  Each class has it’s own test file (*.cpp), and uses UnitTest++ macros to keep the test code simple and manageable.
+
+* ### thirdparty/
+   * This folder contains code not written by the OpenShot team. For example, jsoncpp, an open-source JSON parser.
