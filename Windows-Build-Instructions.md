@@ -159,7 +159,7 @@ pacman -S mingw64/mingw-w64-x86_64-ffmpeg
 pacman -S mingw64/mingw-w64-x86_64-python3-pyqt5 --disable-download-timeout
 pacman -S mingw64/mingw-w64-x86_64-swig
 pacman -S mingw64/mingw-w64-x86_64-cmake
-pacman -S mingw64/mingw-w64-x86_64-doxygen
+pacman -S mingw64/mingw-w64-x86_64-doxygen --disable-download-timeout
 pacman -S mingw64/mingw-w64-x86_64-python3-pip
 pacman -S mingw32/mingw-w64-i686-zeromq
 pacman -S mingw64/mingw-w64-x86_64-python3-pyzmq
