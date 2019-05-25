@@ -156,7 +156,7 @@ pacman -Syu
 ```
 pacman -S --needed base-devel mingw-w64-x86_64-toolchain
 pacman -S mingw64/mingw-w64-x86_64-ffmpeg
-pacman -S mingw64/mingw-w64-x86_64-python3-pyqt5
+pacman -S mingw64/mingw-w64-x86_64-python3-pyqt5 --disable-download-timeout
 pacman -S mingw64/mingw-w64-x86_64-swig
 pacman -S mingw64/mingw-w64-x86_64-cmake
 pacman -S mingw64/mingw-w64-x86_64-doxygen
