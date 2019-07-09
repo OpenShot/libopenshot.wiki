@@ -111,12 +111,12 @@ In order to actually compile libopenshot and libopenshot-audio, we need to insta
 Install the following packages using the Homebrew package installer (http://brew.sh/). Pay close attention to any warnings or errors during these brew installs. NOTE: You might have some conflicting libraries in your /usr/local/ folders, so follow the directions from brew if these are detected.
 
 ```
-brew install gcc48 --enable-all-languages
+brew install gcc --enable-all-languages
 brew install ffmpeg
 brew install librsvg
 brew install swig
 brew install doxygen
-brew install unittest-cpp --cc=gcc-4.8. You must specify the c++ compiler with the --cc flag to be 4.7 or 4.8.
+brew install unittest-cpp
 brew install qt5
 brew install cmake
 brew install zeromq
@@ -138,14 +138,16 @@ make install
 ## Mac Build Instructions (libopenshot)
 Run the following commands to build libopenshot:
 
+_**Note:** These path names are out of date and should be updated to match currently-available versions of the dependencies._
+
 ```
 $ cd [libopenshot repo folder]
 $ mkdir build
 $ cd build
-$ cmake -G "Unix Makefiles"  -DCMAKE_CXX_COMPILER=/usr/local/opt/gcc48/bin/g++-4.8 -DCMAKE_C_COMPILER=/usr/local/opt/gcc48/bin/gcc-4.8 -DCMAKE_PREFIX_PATH=/usr/local/Cellar/qt5/5.4.2/ -DPYTHON_INCLUDE_DIR=/usr/local/Cellar/python3/3.3.2/Frameworks/Python.framework/Versions/3.3/include/python3.3m/ -DPYTHON_LIBRARY=/usr/local/Cellar/python3/3.3.2/Frameworks/Python.framework/Versions/3.3/lib/libpython3.3.dylib -DPython_FRAMEWORKS=/usr/local/Cellar/python3/3.3.2/Frameworks/Python.framework/ ../ -D"CMAKE_BUILD_TYPE:STRING=Debug"
+$ cmake -G "Unix Makefiles"  -DCMAKE_CXX_COMPILER=/usr/local/opt/gcc/bin/g++ -DCMAKE_C_COMPILER=/usr/local/opt/gcc/bin/gcc -DCMAKE_PREFIX_PATH=/usr/local/Cellar/qt5/5.4.2/ -DPYTHON_INCLUDE_DIR=/usr/local/Cellar/python3/3.3.2/Frameworks/Python.framework/Versions/3.3/include/python3.3m/ -DPYTHON_LIBRARY=/usr/local/Cellar/python3/3.3.2/Frameworks/Python.framework/Versions/3.3/lib/libpython3.3.dylib -DPython_FRAMEWORKS=/usr/local/Cellar/python3/3.3.2/Frameworks/Python.framework/ ../ -D"CMAKE_BUILD_TYPE:STRING=Debug"
 ```
 
-The extra arguments on the cmake command make sure the compiler will be gcc4.8 and that cmake knows where to look for the Qt header files and Python library. Double check these file paths, as yours will likely be different.
+The extra arguments on the cmake command make sure the compiler will be gcc and that cmake knows where to look for the Qt header files and Python library. Double check these file paths, as yours will likely be different.
 
 ```
 make
