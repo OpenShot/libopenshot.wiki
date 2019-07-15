@@ -154,17 +154,17 @@ pacman -Syu
 5a) Install the following packages (**64-Bit**)
 
 ```
-pacman -S --needed base-devel mingw-w64-x86_64-toolchain
-pacman -S mingw64/mingw-w64-x86_64-ffmpeg
-pacman -S mingw64/mingw-w64-x86_64-python3-pyqt5 --disable-download-timeout
-pacman -S mingw64/mingw-w64-x86_64-swig
-pacman -S mingw64/mingw-w64-x86_64-cmake
-pacman -S mingw64/mingw-w64-x86_64-doxygen --disable-download-timeout
-pacman -S mingw64/mingw-w64-x86_64-python3-pip
-pacman -S mingw32/mingw-w64-i686-zeromq
-pacman -S mingw64/mingw-w64-x86_64-python3-pyzmq
-pacman -S mingw64/mingw-w64-x86_64-python3-cx_Freeze
-pacman -S git
+pacman -S --needed base-devel mingw-w64-x86_64-toolchain \
+mingw64/mingw-w64-x86_64-ffmpeg \
+mingw64/mingw-w64-x86_64-python3-pyqt5 --disable-download-timeout \
+mingw64/mingw-w64-x86_64-swig \
+mingw64/mingw-w64-x86_64-cmake \
+mingw64/mingw-w64-x86_64-doxygen --disable-download-timeout \
+mingw64/mingw-w64-x86_64-python3-pip \
+mingw32/mingw-w64-i686-zeromq \
+mingw64/mingw-w64-x86_64-python3-pyzmq \
+mingw64/mingw-w64-x86_64-python3-cx_Freeze \
+git
 
 # Install ImageMagick if needed (OPTIONAL and NOT NEEDED)
 pacman -S mingw64/mingw-w64-x86_64-imagemagick
@@ -173,17 +173,17 @@ pacman -S mingw64/mingw-w64-x86_64-imagemagick
 5b) **Or** Install the following packages (**32-Bit**)
 
 ```
-pacman -S --needed base-devel mingw32/mingw-w64-i686-toolchain
-pacman -S mingw32/mingw-w64-i686-ffmpeg
-pacman -S mingw32/mingw-w64-i686-python3-pyqt5
-pacman -S mingw32/mingw-w64-i686-swig
-pacman -S mingw32/mingw-w64-i686-cmake
-pacman -S mingw32/mingw-w64-i686-doxygen
-pacman -S mingw32/mingw-w64-i686-python3-pip
-pacman -S mingw32/mingw-w64-i686-zeromq
-pacman -S mingw32/mingw-w64-i686-python3-pyzmq
-pacman -S mingw32/mingw-w64-i686-python3-cx_Freeze
-pacman -S git
+pacman -S --needed base-devel mingw32/mingw-w64-i686-toolchain \
+mingw32/mingw-w64-i686-ffmpeg \
+mingw32/mingw-w64-i686-python3-pyqt5 \
+mingw32/mingw-w64-i686-swig \
+mingw32/mingw-w64-i686-cmake \
+mingw32/mingw-w64-i686-doxygen \
+mingw32/mingw-w64-i686-python3-pip \
+mingw32/mingw-w64-i686-zeromq \
+mingw32/mingw-w64-i686-python3-pyzmq \
+mingw32/mingw-w64-i686-python3-cx_Freeze \
+git
 
 # Install ImageMagick if needed (OPTIONAL and NOT NEEDED)
 pacman -S mingw32/mingw-w32-x86_32-imagemagick
@@ -192,16 +192,14 @@ pacman -S mingw32/mingw-w32-x86_32-imagemagick
 6) Install Python PIP Dependencies
  
 ```
-pip3 install httplib2
-pip3 install slacker
-pip3 install tinys3
-pip3 install github3.py
-pip3 install requests
+pip3 install httplib2 slacker tinys3 github3.py requests
 ```  
 
 7) Download Unittest++ (https://github.com/unittest-cpp/unittest-cpp) into /MSYS2/[USER]/unittest-cpp-master/
 
 ``` 
+git clone https://github.com/unittest-cpp/unittest-cpp.git
+cd unittest-cpp/builds
 cmake -G "MSYS Makefiles" ../ -DCMAKE_MAKE_PROGRAM=mingw32-make -DCMAKE_INSTALL_PREFIX:PATH=/usr
 mingw32-make install
 ```
@@ -241,7 +239,7 @@ In order to compile libopenshot-audio, launch a command prompt and enter the fol
 cd [libopenshot-audio repo folder]
 mkdir build
 cd build
-cmake -G "MinGW Makefiles" ../
+cmake -G "MSYS Makefiles" -D"CMAKE_INSTALL_PREFIX:PATH=usr/local" ../
 mingw32-make
 mingw32-make install
 openshot-audio-test-sound  (This should play a test sound)
@@ -254,7 +252,7 @@ Run the following commands to build libopenshot:
 cd [libopenshot repo folder]
 mkdir build
 cd build
-cmake -G "MinGW Makefiles" -DPYTHON_INCLUDE_DIR="C:/Python34/include/" -DPYTHON_LIBRARY="C:/Python34/libs/libpython34.a" ../
+cmake -G "MSYS Makefiles" -D"CMAKE_INSTALL_PREFIX:PATH=usr/local" ../
 mingw32-make
 ```
 
