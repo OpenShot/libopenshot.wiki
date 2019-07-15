@@ -200,7 +200,7 @@ pip3 install httplib2 slacker tinys3 github3.py requests
 ``` 
 git clone https://github.com/unittest-cpp/unittest-cpp.git
 cd unittest-cpp/builds
-cmake -G "MSYS Makefiles" ../ -DCMAKE_MAKE_PROGRAM=mingw32-make -DCMAKE_INSTALL_PREFIX:PATH=/usr
+cmake -G "MSYS Makefiles" -DCMAKE_MAKE_PROGRAM=mingw32-make -DCMAKE_INSTALL_PREFIX:PATH=/usr ../ 
 mingw32-make install
 ```
 
@@ -239,8 +239,7 @@ In order to compile libopenshot-audio, launch a command prompt and enter the fol
 cd [libopenshot-audio repo folder]
 mkdir build
 cd build
-cmake -G "MSYS Makefiles" -D"CMAKE_INSTALL_PREFIX:PATH=usr/local" ../
-mingw32-make
+cmake -G "MSYS Makefiles" -DCMAKE_MAKE_PROGRAM=mingw32-make -DCMAKE_INSTALL_PREFIX:PATH=/usr ../ 
 mingw32-make install
 openshot-audio-test-sound  (This should play a test sound)
 ```
@@ -252,7 +251,7 @@ Run the following commands to build libopenshot:
 cd [libopenshot repo folder]
 mkdir build
 cd build
-cmake -G "MSYS Makefiles" -D"CMAKE_INSTALL_PREFIX:PATH=usr/local" ../
+cmake -G "MSYS Makefiles" -DCMAKE_MAKE_PROGRAM=mingw32-make -DCMAKE_INSTALL_PREFIX:PATH=/usr ../ 
 mingw32-make
 ```
 
