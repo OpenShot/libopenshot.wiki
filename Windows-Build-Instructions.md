@@ -207,10 +207,11 @@ QT_DIR="C:\msys32\mingw32\" sudo cargo build --verbose --release --features="qt-
 cd ../
 
 # copy all required files into the system directories
-cp target/release/resvg.dll /usr/local/lib/
-mkdir -p /usr/local/include/resvg/
-cp capi/include/*.h /usr/local/include/resvg/
+cp target/release/resvg.dll /usr/lib/
+mkdir -p /usr/include/resvg/
+cp capi/include/*.h /usr/include/resvg/
 ```
+**NOTE: Be sure to create a `RESVGDIR` system environment variable pointing to the install directory: `C:\msys64\usr`.**
 
 ## Manual Dependencies
 
