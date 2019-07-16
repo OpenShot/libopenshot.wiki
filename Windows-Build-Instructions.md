@@ -195,6 +195,23 @@ mingw32-make install
 ```
 **NOTE: Be sure to create a `UNITTEST_DIR` system environment variable pointing to the install directory: `C:\msys64\usr`.**
 
+8) Download Resvg (https://github.com/RazrFalcon/resvg) into /MSYS2/[USER]/resvg/
+
+``` 
+git clone https://github.com/RazrFalcon/resvg
+cd resvg/capi
+QT_DIR="C:\msys64\mingw64\" sudo cargo build --verbose --release --features="qt-backend"
+  **OR**
+QT_DIR="C:\msys32\mingw32\" sudo cargo build --verbose --release --features="qt-backend"
+
+cd ../
+
+# copy all required files into the system directories
+cp target/release/resvg.dll /usr/local/lib/
+mkdir -p /usr/local/include/resvg/
+cp capi/include/*.h /usr/local/include/resvg/
+```
+
 ## Manual Dependencies
 
 * ### DirectX SDK / Windows SDK
