@@ -152,6 +152,7 @@ mingw64/mingw-w64-x86_64-python3-pip \
 mingw32/mingw-w64-i686-zeromq \
 mingw64/mingw-w64-x86_64-python3-pyzmq \
 mingw64/mingw-w64-x86_64-python3-cx_Freeze \
+mingw64/mingw-w64-x86_64-rust \
 git
 
 # Install ImageMagick if needed (OPTIONAL and NOT NEEDED)
@@ -171,6 +172,7 @@ mingw32/mingw-w64-i686-python3-pip \
 mingw32/mingw-w64-i686-zeromq \
 mingw32/mingw-w64-i686-python3-pyzmq \
 mingw32/mingw-w64-i686-python3-cx_Freeze \
+mingw32/mingw-w64-i686-rust \
 git
 
 # Install ImageMagick if needed (OPTIONAL and NOT NEEDED)
@@ -204,8 +206,13 @@ Create an environment variable called DXSDK_DIR and set the value to C:\Program 
 
 * ### libSndFile
    * http://www.mega-nerd.com/libsndfile/#Download
-   * Download and Install the Win32 Setup program.
+   * Download and Install the Win32 Setup program
    * Create an environment variable called SNDFILE_DIR and set the value to C:\Program Files\libsndfile. This environment variable will be used by CMake to find the binary and header files.
+
+* ### ASIO SDK
+   * https://www.steinberg.net/asiosdk
+   * Download and extract to a folder
+   * Create an environment variable called ASIO_SDK_DIR and set the value to C:\Program Files\asiosdk_233\common. This environment variable will be used by CMake to find the header files.
 
 ## Windows Build Instructions (libopenshot-audio)
 In order to compile libopenshot-audio, launch a command prompt and enter the following commands. This does not require the MSYS2 prompt, but it should work in both the Windows command prompt and the MSYS2 prompt.
@@ -228,7 +235,7 @@ cd [libopenshot repo folder]
 mkdir build
 cd build
 cmake -G "MSYS Makefiles" -DCMAKE_MAKE_PROGRAM=mingw32-make -DCMAKE_INSTALL_PREFIX:PATH=/usr ../ 
-mingw32-make
+mingw32-make install
 ```
 
 If you are missing any dependencies for libopenshot, you will receive error messages at this point.  Just install the missing dependencies, and run the above commands again.  Repeat until no error messages are displayed and the build process completes.
