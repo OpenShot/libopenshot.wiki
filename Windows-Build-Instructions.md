@@ -199,9 +199,9 @@ mingw32-make install
 ``` 
 git clone https://github.com/RazrFalcon/resvg
 cd resvg/capi
-QT_DIR="C:\msys64\mingw64\" sudo cargo build --verbose --release --features="qt-backend"
+QT_DIR="C:\\msys64\\mingw64\\" cargo build --verbose --release --features="qt-backend"
   **OR**
-QT_DIR="C:\msys32\mingw32\" sudo cargo build --verbose --release --features="qt-backend"
+QT_DIR="C:\\msys32\\mingw32\\" cargo build --verbose --release --features="qt-backend"
 
 cd ../
 
