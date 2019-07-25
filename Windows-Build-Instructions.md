@@ -181,7 +181,7 @@ pacman -S mingw32/mingw-w32-x86_32-imagemagick
 6) Install Python PIP Dependencies
  
 ```
-pip3 install httplib2 slacker tinys3 github3.py requests
+pip3 install httplib2 tinys3 github3.py==0.9.6 requests
 ```  
 
 7) Download Unittest++ (https://github.com/unittest-cpp/unittest-cpp) into /MSYS2/[USER]/unittest-cpp-master/
