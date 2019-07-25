@@ -78,6 +78,7 @@ The following environment variables need to be added to your “System Variables
 * LIBOPENSHOT_AUDIO_DIR (`C:\msys64\usr`)
 * UNITTEST_DIR (`C:\msys64\usr`)
 * RESVGDIR (`C:\msys64\usr`)
+* ASIO_SDK_DIR (`C:\asiosdk_2.3.3_2019-06-14\common`)
 
 
 ## Obtaining Source Code
