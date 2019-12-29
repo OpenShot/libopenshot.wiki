@@ -260,8 +260,12 @@ Also, if you are having trouble building, please see the CMake Flags section abo
 
 To run all unit tests (and verify everything is working correctly), launch a terminal, and enter:
 
+```sh
+make test
 ```
-make os-test
+or (For CMake versions < 3.11)
+```sh
+make os_test
 ```
 
 To auto-generate the documentation for libopenshot, launch a terminal, and enter:
