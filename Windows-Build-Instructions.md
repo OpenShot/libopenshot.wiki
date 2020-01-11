@@ -184,6 +184,7 @@ pacman -U mingw-w64-x86_64-python3-3.7.5-1-any.pkg.tar.xz
 ```
 
 # Install ImageMagick if needed (OPTIONAL and NOT NEEDED)
+```
 pacman -S mingw32/mingw-w32-x86_32-imagemagick
 ```
 
