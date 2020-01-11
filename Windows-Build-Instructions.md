@@ -174,6 +174,14 @@ mingw32/mingw-w64-i686-python3-pyzmq \
 mingw32/mingw-w64-i686-python3-cx_Freeze \
 mingw32/mingw-w64-i686-rust \
 git
+```
+
+## Downgrading Python (optional)
+Original OpenShot downloads provide Python 3.7, while MSYS2 provides Python 3.8. If it is intended to use the *self-built* `libopenshot.dll` together with a *prebuilt* installation (e. g. an [OpenShot nightly build](https://www.openshot.org/download/)) it is necessary to downgrade MSYS2's Python version from 3.8 to 3.7:
+```bash
+curl -O http://repo.msys2.org/mingw/x86_64/mingw-w64-x86_64-python3-3.7.5-1-any.pkg.tar.xz
+pacman -U mingw-w64-x86_64-python3-3.7.5-1-any.pkg.tar.xz
+```
 
 # Install ImageMagick if needed (OPTIONAL and NOT NEEDED)
 pacman -S mingw32/mingw-w32-x86_32-imagemagick
