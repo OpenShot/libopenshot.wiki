@@ -258,7 +258,7 @@ Run the following commands to build libopenshot:
 cd [libopenshot repo folder]
 mkdir build
 cd build
-cmake -G "MSYS Makefiles" -DCMAKE_MAKE_PROGRAM=mingw32-make -DCMAKE_INSTALL_PREFIX:PATH=/usr ../ 
+cmake -G "MSYS Makefiles" -DCMAKE_MAKE_PROGRAM=mingw32-make -DCMAKE_INSTALL_PREFIX:PATH=/mingw64 ../ 
 make
 make install
 ```
@@ -289,7 +289,7 @@ This will use doxygen to generate a folder of HTML files, with all classes and m
 make install
 ```
 
-This should copy the binary files to C:\Program Files\openshot\lib\, and the header files to C:\Program Files\openshot\include\...  This is where other projects will look for the libopenshot files when building.. Python 3 bindings are also installed at this point. let's verify the python bindings work:
+This should copy the binary files to `C:\msys64\mingw64\lib\python3.7\site-packages\`, and the header files to  `C:\msys64\mingw64\include\libopenshot`  This is where other projects will look for the libopenshot files when building.. Python 3 bindings are also installed at this point. let's verify the python bindings work:
 
 ```
 python3
