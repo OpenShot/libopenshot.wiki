@@ -296,4 +296,6 @@ python3
 >>> import openshot
 ```
 
+**NOTE: This *won't* work from the MSYS2 prompt as that prompt's Python runtime is *unable* to load `*.pyd` files, but it *will* work fine from MSYS2's MinGW64 prompt, as that prompt's Python variant *is* able to load `*.pyd` files.**
+
 If no errors are displayed, you have successfully compiled and installed libopenshot on your system. Congratulations and be sure to read our wiki on [Becoming an OpenShot Developer](https://github.com/OpenShot/openshot-qt/wiki/Become-a-Developer)! Welcome to the OpenShot developer community! We look forward to meeting you!
