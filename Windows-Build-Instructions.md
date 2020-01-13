@@ -292,9 +292,12 @@ make install
 This should copy the binary files to `C:\msys64\mingw64\lib\python3.7\site-packages\`, and the header files to  `C:\msys64\mingw64\include\libopenshot`  This is where other projects will look for the libopenshot files when building.. Python 3 bindings are also installed at this point. let's verify the python bindings work:
 
 ```
+export PATH="$PROGRAMFILES/OpenShot Video Editor/lib":$PATH
 python3
 >>> import openshot
 ```
+
+**NOTE: `$PROGRAMFILES/OpenShot Video Editor/lib` is needed to be on the search `PATH` as it contains all the needed DLLs loaded by the built `_openshot.pyd` and `libopenshot.dll` files.**
 
 **NOTE: This *won't* work from the MSYS2 prompt as that prompt's Python runtime is *unable* to load `*.pyd` files, but it *will* work fine from MSYS2's MinGW64 prompt, as that prompt's Python variant *is* able to load `*.pyd` files.**
 
