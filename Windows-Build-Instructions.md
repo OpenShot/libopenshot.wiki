@@ -174,6 +174,9 @@ mingw32/mingw-w64-i686-python3-pyzmq \
 mingw32/mingw-w64-i686-python3-cx_Freeze \
 mingw32/mingw-w64-i686-rust \
 git
+
+# Install ImageMagick if needed (OPTIONAL and NOT NEEDED)
+pacman -S mingw32/mingw-w32-x86_32-imagemagick
 ```
 
 ## Downgrading Python (optional)
@@ -183,10 +186,7 @@ curl -O http://repo.msys2.org/mingw/x86_64/mingw-w64-x86_64-python3-3.7.5-1-any.
 pacman -U mingw-w64-x86_64-python3-3.7.5-1-any.pkg.tar.xz
 ```
 
-# Install ImageMagick if needed (OPTIONAL and NOT NEEDED)
-```
-pacman -S mingw32/mingw-w32-x86_32-imagemagick
-```
+
 
 6) Install Python PIP Dependencies
  
