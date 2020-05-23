@@ -39,7 +39,7 @@ The following libraries are required to build libopenshot.  Instructions on how 
   * This library is used by swig to create the Python (version 3+) bindings for libopenshot. This is also the official language used by OpenShot Video Editor (a graphical interface to libopenshot).
 
 * ### Doxygen (doxygen)
-  * http://www.stack.nl/~dimitri/doxygen/ `(Executable)`
+  * http://www.doxygen.nl/download.html `(Executable)`
   * This executable is used to auto-generate the documentation used by libopenshot.
 
 * ### UnitTest++ (libunittest++)
