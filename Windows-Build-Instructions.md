@@ -142,18 +142,19 @@ pacman -Syu
 5) Install the following packages (**64-Bit**)
 
 ```
-pacman -S --needed base-devel mingw-w64-x86_64-toolchain \
+pacman -S --needed --disable-download-timeout \
+base-devel git \
+mingw-w64-x86_64-toolchain \
 mingw64/mingw-w64-x86_64-ffmpeg \
-mingw64/mingw-w64-x86_64-python3-pyqt5 --disable-download-timeout \
 mingw64/mingw-w64-x86_64-swig \
 mingw64/mingw-w64-x86_64-cmake \
-mingw64/mingw-w64-x86_64-doxygen --disable-download-timeout \
-mingw64/mingw-w64-x86_64-python3-pip \
+mingw64/mingw-w64-x86_64-doxygen \
 mingw64/mingw-w64-x86_64-zeromq \
+mingw64/mingw-w64-x86_64-python3-pyqt5  \
+mingw64/mingw-w64-x86_64-python3-pip \
 mingw64/mingw-w64-x86_64-python3-pyzmq \
 mingw64/mingw-w64-x86_64-python3-cx_Freeze \
-mingw64/mingw-w64-x86_64-rust \
-git
+mingw64/mingw-w64-x86_64-rust 
 
 # Install ImageMagick if needed (OPTIONAL and NOT NEEDED)
 pacman -S mingw64/mingw-w64-x86_64-imagemagick
@@ -162,31 +163,30 @@ pacman -S mingw64/mingw-w64-x86_64-imagemagick
 **Or** Install the following packages (**32-Bit**)
 
 ```
-pacman -S --needed base-devel mingw32/mingw-w64-i686-toolchain \
+pacman -S --needed --disable-download-timeout \
+base-devel git \
+mingw-w64-i686-toolchain \
 mingw32/mingw-w64-i686-ffmpeg \
-mingw32/mingw-w64-i686-python3-pyqt5 \
 mingw32/mingw-w64-i686-swig \
 mingw32/mingw-w64-i686-cmake \
 mingw32/mingw-w64-i686-doxygen \
-mingw32/mingw-w64-i686-python3-pip \
 mingw32/mingw-w64-i686-zeromq \
+mingw32/mingw-w64-i686-python3-pyqt5 \
+mingw32/mingw-w64-i686-python3-pip \
 mingw32/mingw-w64-i686-python3-pyzmq \
 mingw32/mingw-w64-i686-python3-cx_Freeze \
-mingw32/mingw-w64-i686-rust \
-git
+mingw32/mingw-w64-i686-rust 
 
 # Install ImageMagick if needed (OPTIONAL and NOT NEEDED)
-pacman -S mingw32/mingw-w32-x86_32-imagemagick
+pacman -S --needed mingw32/mingw-w64-i686-imagemagick
 ```
 
-## Downgrading Python (optional)
+### Downgrade Python (optional)
 Original OpenShot downloads provide Python 3.7, while MSYS2 provides Python 3.8. If it is intended to use the *self-built* `libopenshot.dll` together with a *prebuilt* installation (e. g. an [OpenShot nightly build](https://www.openshot.org/download/)) it is necessary to downgrade MSYS2's Python version from 3.8 to 3.7:
 ```bash
 curl -O http://repo.msys2.org/mingw/x86_64/mingw-w64-x86_64-python3-3.7.5-1-any.pkg.tar.xz
 pacman -U mingw-w64-x86_64-python3-3.7.5-1-any.pkg.tar.xz
 ```
-
-
 
 6) Install Python PIP Dependencies
  
