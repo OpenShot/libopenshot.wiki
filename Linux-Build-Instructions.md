@@ -134,6 +134,7 @@ In order to actually compile libopenshot, we need to install some dependencies o
                         pkg-config \
                         python3-dev \
                         python3-zmq \
+                        python3-pyqt5.qtwebengine \
                         qtbase5-dev \
                         qtmultimedia5-dev \
                         swig
