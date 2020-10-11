@@ -248,7 +248,7 @@ Before installing everything, if you built the Python bindings you can verify th
 For now, run the following command with your system's default Python 3 interpreter:
 
 ```
-PYTHON_PATH=/path/to/your/libopenshot/build/src/bindings/python python3
+PYTHONPATH=/path/to/your/libopenshot/build/src/bindings/python python3
 >>> import openshot
 >>> print(openshot.Version)
 0.2.5
