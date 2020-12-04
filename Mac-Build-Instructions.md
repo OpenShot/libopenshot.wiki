@@ -111,28 +111,24 @@ In order to actually compile libopenshot and libopenshot-audio, we need to insta
 Install the following packages using the Homebrew package installer (http://brew.sh/). Pay close attention to any warnings or errors during these brew installs. NOTE: You might have some conflicting libraries in your /usr/local/ folders, so follow the directions from brew if these are detected.
 
 ```
-brew install gcc --enable-all-languages
-brew install ffmpeg
-brew install librsvg
-brew install swig
-brew install doxygen
-brew install unittest-cpp
-brew install qt5
-brew install cmake
-brew install zeromq
+# Download packages using Homebrew
+$ brew install ffmpeg librsvg swig doxygen unittest-cpp qt5 cmake zeromq libomp
+
+# Download ZMQ C++ header file manually
+$ curl https://raw.githubusercontent.com/zeromq/cppzmq/master/zmq.hpp --output /usr/local/include/zmq.hpp
 ```
 
 ## Mac Build Instructions (libopenshot-audio)
 Since libopenshot-audio is not available in a Homebrew or MacPorts package, we need to go through a few additional steps to manually build and install it. Launch a terminal and enter:
 
 ```
-cd [libopenshot-audio repo folder]
-mkdir build
-cd build
-cmake -d -G "Unix Makefiles" -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_C_COMPILER=clang ../   (CLang must be used due to GNU incompatible Objective-C code in some of the Apple frameworks)
-make
-make install
-./src/openshot-audio-test-sound  (This should play a test sound)
+$ cd [libopenshot-audio repo folder]
+$ mkdir build
+$ cd build
+$ cmake -d -G "Unix Makefiles" -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_C_COMPILER=clang -DCMAKE_EXE_LINKER_FLAGS="-stdlib=libc++" -DCMAKE_SHARED_LINKER_FLAGS="-stdlib=libc++" -D"CMAKE_BUILD_TYPE:STRING=Release" ../
+$ make
+$ make install
+$ ./src/openshot-audio-test-sound  (This should play a test sound)
 ```
 
 ## Mac Build Instructions (libopenshot)
@@ -144,13 +140,8 @@ _**Note:** These path names are out of date and should be updated to match curre
 $ cd [libopenshot repo folder]
 $ mkdir build
 $ cd build
-$ cmake -G "Unix Makefiles"  -DCMAKE_CXX_COMPILER=/usr/local/opt/gcc/bin/g++ -DCMAKE_C_COMPILER=/usr/local/opt/gcc/bin/gcc -DCMAKE_PREFIX_PATH=/usr/local/Cellar/qt5/5.4.2/ -DPYTHON_INCLUDE_DIR=/usr/local/Cellar/python3/3.3.2/Frameworks/Python.framework/Versions/3.3/include/python3.3m/ -DPYTHON_LIBRARY=/usr/local/Cellar/python3/3.3.2/Frameworks/Python.framework/Versions/3.3/lib/libpython3.3.dylib -DPython_FRAMEWORKS=/usr/local/Cellar/python3/3.3.2/Frameworks/Python.framework/ ../ -D"CMAKE_BUILD_TYPE:STRING=Debug"
-```
-
-The extra arguments on the cmake command make sure the compiler will be gcc and that cmake knows where to look for the Qt header files and Python library. Double check these file paths, as yours will likely be different.
-
-```
-make
+$ cmake -d -G "Unix Makefiles" -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_C_COMPILER=clang -DCMAKE_PREFIX_PATH=/usr/local/opt/qt/ -DCMAKE_EXE_LINKER_FLAGS="-stdlib=libc++" -DCMAKE_SHARED_LINKER_FLAGS="-stdlib=libc++" -D"CMAKE_INSTALL_RPATH_USE_LINK_PATH=1" -D"ENABLE_RUBY=0" -D"CMAKE_BUILD_TYPE:STRING=Release" ../
+$ make
 ```
 
 If you are missing any dependencies for libopenshot, you will receive error messages at this point.  Just install the missing dependencies, and run the above commands again.  Repeat until no error messages are displayed and the build process completes.
