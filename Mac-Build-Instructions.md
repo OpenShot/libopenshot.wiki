@@ -193,23 +193,24 @@ $ cd /usr/local/qt5.15.x/
 
 # Update Mac Deployment Target
 # sudo nano qt5.15/clang_64/mkspecs/macx-clang/qmake.conf
-QMAKE_MACOSX_DEPLOYMENT_TARGET = 10.9
-QMAKE_MAC_SDK = macosx10.9
+# sudo nano qt5.15/clang_64/mkspecs/macx-g++/qmake.conf
+QMAKE_MACOSX_DEPLOYMENT_TARGET = 10.13
+QMAKE_MAC_SDK = macosx10.13
 load(qt_config)
 
 # Compile SIP with PyQt5 support (and specific deployment target)
 # SIP 4.19.23 required
-python3 configure.py --deployment-target 10.9 -p macx-g++ --sip-module PyQt5.sip
+python3 configure.py --deployment-target 10.13 -p macx-g++ --sip-module PyQt5.sip
 make
 make install
 
 # Compile PyQt5 (with custom SIP and custom Qt install locations)
-QMAKESPEC="macx-g++" ARCHFLAGS="-arch x86_64" MACOSX_DEPLOYMENT_TARGET=10.9 CC=gcc-4.8 python3 configure.py -q /usr/local/qt5.15.x/qt5.15/5.15.0/clang_64/bin/qmake  --disable "QtWebKitWidgets QtWebKit QtPositioning QtTest EngionIo" --sip "/Library/Frameworks/Python.framework/Versions/3.9/bin/sip"
+QMAKESPEC="macx-g++" ARCHFLAGS="-arch x86_64" MACOSX_DEPLOYMENT_TARGET=10.13 python3 configure.py -q /usr/local/qt5.15.x/qt5.15/5.15.0/clang_64/bin/qmake  --disable "QtWebKitWidgets QtWebKit QtPositioning QtTest EngionIo" --sip "/usr/local/Cellar/python@3.9/3.9.0_4/Frameworks/Python.framework/Versions/3.9/bin/sip"
 make 
 make install
 
 # Compile PyQtWebEngine (separate download)
-QMAKESPEC="macx-g++" ARCHFLAGS="-arch x86_64" MACOSX_DEPLOYMENT_TARGET=10.9 CC=gcc-4.8 python3 configure.py -q /usr/local/qt5.15.x/qt5.15/5.15.0/clang_64/bin/qmake --sip "/Library/Frameworks/Python.framework/Versions/3.9/bin/sip"
+QMAKESPEC="macx-g++" ARCHFLAGS="-arch x86_64" MACOSX_DEPLOYMENT_TARGET=10.13 python3 configure.py -q /usr/local/qt5.15.x/qt5.15/5.15.0/clang_64/bin/qmake --sip "/usr/local/Cellar/python@3.9/3.9.0_4/Frameworks/Python.framework/Versions/3.9/bin/sip"
 
 # Remove port_v2/__init__.py
 rm /Library/Frameworks/Python.framework/Versions/3.9/lib/python3.9/site-packages/PyQt5/uic/port_v2/__init__.py
