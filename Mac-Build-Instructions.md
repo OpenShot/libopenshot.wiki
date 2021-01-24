@@ -112,7 +112,7 @@ Install the following packages using the Homebrew package installer (http://brew
 
 ```
 # Download packages using Homebrew
-$ brew install ffmpeg librsvg swig doxygen unittest-cpp qt5 cmake zeromq libomp python@3.7
+$ brew install ffmpeg librsvg swig doxygen unittest-cpp qt5 cmake zeromq libomp python@3.7 librsvg mktorrent
 
 # Download ZMQ C++ header file manually
 $ curl https://raw.githubusercontent.com/zeromq/cppzmq/master/zmq.hpp --output /usr/local/include/zmq.hpp
