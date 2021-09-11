@@ -7,6 +7,8 @@ In the process of making that change, the testing infrastructure was also update
 1. Run CTest in parallel by default, when building `--target coverage`. (Somewhat confusingly, that target can be used whether or not coverage is enabled. It will collect coverage if told to, won't collect it otherwise, but will always run the tests with our preferred configuration. The automatic CMake `--target test` doesn't do that.)
 1. Build a separate test executable `openshot-FooClass-test` for each source file. (Yay! No more test cases stomping all over each other and messing up the results.)
 1. Additionally add separate targets for each test file, for quicker turnaround when testing code changes.
+    1. After making a source change to the library, you can use `cmake --build build --target ClassName_coverage` to rebuild libopenshot and re-run the tests for `ClassName`, without having to wait for a rebuild of all of the other test executables, the SWIG bindings, the other executable targets, etc.
+    1. Or, use `cmake --build build --target openshot-ClassName-test` to rebuild just the library and the single unit test executable, but without it being run automatically.
 
 ## Writing tests for Catch2
 
