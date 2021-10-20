@@ -190,7 +190,7 @@ cmake -B build -S .
 cmake --build build
 
 # This should play a test sound
-./build/src/openshot-audio-test-sound
+./build/src/openshot-audio-demo
 
 # This tells CMake to install everything that was compiled in build/
 cmake --install build
