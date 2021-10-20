@@ -157,6 +157,7 @@ libjsoncpp-dev \
 libzmq3-dev \
 qtbase5-dev \
 qtmultimedia5-dev \
+libqt5svg5-dev \
 libunittest++-dev \
 python3-dev \
 swig \
