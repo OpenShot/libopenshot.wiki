@@ -12,3 +12,5 @@ OpenShot Video Library (http://www.openshot.org), is a free, open-source C++ lib
       1. [Linux](Linux-Build-Instructions)
       1. [Mac](Mac-Build-Instructions)
       1. [Windows](Windows-Build-Instructions)
+1. Troubleshooting
+      1. [Debugging Crash/Memory Leak](https://github.com/OpenShot/openshot-qt/wiki/Debugging-Crash-or-Memory)
