@@ -60,10 +60,10 @@ The following libraries are required to build libopenshot.  Instructions on how 
 * http://www.imagemagick.org/script/magick++.php `(Library)`
 * This library is **optional**, and used to decode and encode images.
 
-#### UnitTest++ (libunittest++)
+#### Catch2 
 
-* https://github.com/unittest-cpp/ `(Library)`
-* This library is used to execute unit tests for libopenshot.  It contains many macros used to keep our unit testing code very clean and simple.
+* https://github.com/catchorg/catch2/ `(Library)`
+* This library is used to compile and execute unit tests for libopenshot. It contains macros and classes used by the test code in the `tests/` directory.
 
 
 ### CMake Flags (Optional)
@@ -145,8 +145,6 @@ libx11-dev \
 libfreetype6-dev \
 libasound2-dev \
 libavcodec-dev \
-libavdevice-dev \
-libavfilter-dev \
 libavformat-dev \
 libavutil-dev \
 libswresample-dev \
@@ -156,9 +154,7 @@ libfdk-aac-dev \
 libjsoncpp-dev \
 libzmq3-dev \
 qtbase5-dev \
-qtmultimedia5-dev \
 libqt5svg5-dev \
-libunittest++-dev \
 python3-dev \
 swig \
 libmagick++-dev
@@ -173,6 +169,17 @@ openshot-qt \
 python3-zmq \
 python3-pyqt5.qtwebengine
 ```
+
+If you want to build and run the unit tests, you'll need the Catch2 framework. 
+* **Ubuntu 22.04** — Catch2 is in the standard repos. Run:
+   ```sh
+   sudo apt install catch2
+   ```
+* **Ubuntu 20.04 (and earlier)** ­— Only Catch version 1 is officially packaged. You'll need to manually install a build of Catch2:
+    ```sh
+    wget https://launchpad.net/ubuntu/+archive/primary/+files/catch2_2.13.0-1_all.deb
+    sudo dpkg -i catch2_2.13.0-1_all.deb
+    ```
 
 ### Linux Build Instructions (libopenshot-audio)
 
