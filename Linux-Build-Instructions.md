@@ -230,7 +230,7 @@ cmake --build build
 cmake --build build --target test
 ```
 
-If you are missing any dependencies for libopenshot, either `cmake` command might result in an error message, which hopefully will give an indication of what's missing.  Just install the packages that provide the missing components. (In particular, make sure you have the necessary `-dev` or `-devel` package, which contains the build components necessary to compile other software with the library or tool. `libavcodec58` will let you _run_ software that uses FFmpeg, but you need `libavcodec-dev` to **compile** software that uses it.)
+If you are missing any dependencies for libopenshot, either `cmake` command might result in an error message, which hopefully will give an indication of what's missing.  Just install the packages that provide the missing components. (In particular, make sure you have the necessary `-dev` or `-devel` package, which contains the build components necessary to compile other software with the library or tool. On a Debian distro, `libavcodec58` will let you _run_ software that uses FFmpeg, but you need `libavcodec-dev` to **compile** software that uses it. Similarly, you need `ffmpeg-devel` when using RPMFusion on Fedora/CentOS, not just `ffmpeg-libs`.)
 
 When you have the problem corrected, run the build commands again.  Repeat until no error messages are displayed, and the build process completes. 
 
@@ -249,7 +249,7 @@ Before installing everything, if you built the Python bindings you can verify th
 For now, run the following command with your system's default Python 3 interpreter:
 
 ```
-PYTHONPATH=/path/to/your/libopenshot/build/src/bindings/python python3
+PYTHONPATH=/path/to/your/libopenshot/build/bindings/python python3
 >>> import openshot
 >>> print(openshot.Version)
 0.2.5
