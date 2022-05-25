@@ -208,7 +208,7 @@ The last command will install the library, headers, and other files to `/usr/loc
 
 ```
 # Install to an /opt subdirectory
-cmake --install build -DCMAKE_INSTALL_PREFIX=/opt/libopenshot-audio
+cmake --install build --prefix /opt/libopenshot-audio
 
 # When configuring libopenshot in the next section, give it that location:
 cmake -B build -S . -DOpenShotAudio_ROOT=/opt/libopenshot-audio
