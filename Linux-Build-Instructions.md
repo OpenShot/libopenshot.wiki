@@ -13,57 +13,72 @@ The following libraries are required to build libopenshot.  Instructions on how 
 #### OpenShot Audio Library (libopenshot-audio)
 
 * https://github.com/OpenShot/libopenshot-audio/ `(Library)`
-* This library is used to mix, resample, host plug-ins, and play audio. It is based on the JUCE project, which is an outstanding audio library used by many different applications
+* Used to mix, resample, host plug-ins, and play audio. It is based on the JUCE project, which is an outstanding audio library used by many different applications
 
 #### CMake (cmake)
 
-* http://www.cmake.org/ `(Executable)`
-* This executable is used to automate the generation of Makefiles, check for dependencies, and is the backbone of libopenshot’s cross-platform build process.
+* https://www.cmake.org/ `(Executable)`
+* Used to automate the generation of Makefiles, check for dependencies, and is the backbone of libopenshot’s cross-platform build process.
 
 #### FFmpeg (libavformat, libavcodec, libavutil, libavdevice, libavresample, libswscale)
 
-* http://www.ffmpeg.org/ `(Library)`
-* This library is used to decode and encode video, audio, and image files.  It is also used to obtain information about media files, such as frame rate, sample rate, aspect ratio, and other common attributes.
+* https://www.ffmpeg.org/ `(Library)`
+* Used to decode and encode video, audio, and image files.  It is also used to obtain information about media files, such as frame rate, sample rate, aspect ratio, and other common attributes.
 
 #### Qt 5 (libqt5)
 
-* http://www.qt.io/qt5/ `(Library)`
+* https://www.qt.io/qt5/ `(Library)`
 * Qt5 is used to display video, store image data, composite images, apply image effects, and many other utility functions, such as file system manipulation, high resolution timers, etc...
 
 #### ZeroMQ (libzmq)
 
-* http://zeromq.org/ `(Library)`
-* This library is used to communicate between libopenshot and other applications (publisher / subscriber). Primarily used to send debug data from libopenshot.
+* https://zeromq.org/ `(Library)`
+* Used to communicate between libopenshot and other applications (publisher / subscriber). Primarily used to send debug data from libopenshot.
+
+#### OpenCV (libopencv)
+
+* https://opencv.org/ `(Library)`
+* Open source computer vision and machine learning software library. Used to add optional intelligent effects (Stabilization, Tracking, and Object Detection). Also requires Protocol Buffers.
+
+#### Protocol Buffers (protobuf)
+
+* https://developers.google.com/protocol-buffers `(Library+Executable)`
+* Google's language-neutral, platform-neutral, extensible mechanism for serializing structured data. Used to manage the large data streams produced by OpenCV-based intelligent effects.
+* **Required only if OpenCV is enabled, otherwise not used.**
+
+#### Babl (libbabl)
+* https://gegl.org/babl/ `(Library)`
+* Colorspace conversion library. Enables advanced blending modes in the ChromaKey effect.
 
 #### OpenMP (-fopenmp)
 
-* http://openmp.org/wp/ `(Compiler Flag)`
+* https://openmp.org/wp/ `(Compiler Flag)`
 * If your compiler supports this flag (GCC, Clang, and most other compilers), it provides libopenshot with easy methods of using parallel programming techniques to improve performance and take advantage of multi-core processors.
 
 #### SWIG (swig)
 
-* http://www.swig.org/ `(Executable)`
-* This executable is used to generate the Python and Ruby bindings for libopenshot. It is a simple and powerful wrapper for C++ libraries, and supports many languages.
+* https://www.swig.org/ `(Executable)`
+* Used to generate the Python and Ruby bindings for libopenshot. It is a simple and powerful wrapper for C++ libraries, and supports many languages.
 
 #### Python 3 (libpython)
 
-* http://www.python.org/ `(Executable and Library)`
-* This library is used by swig to create the Python (version 3+) bindings for libopenshot. This is also the official language used by OpenShot Video Editor (a graphical interface to libopenshot).
+* https://www.python.org/ `(Executable and Library)`
+* Used by SWIG to create the Python (version 3+) bindings for libopenshot. This is also the official language used by OpenShot Video Editor (a graphical interface to libopenshot).
 
 #### Doxygen (doxygen)
 
-* http://www.stack.nl/~dimitri/doxygen/ `(Executable)`
-* This executable is used to auto-generate the documentation used by libopenshot.
+* https://www.stack.nl/~dimitri/doxygen/ `(Executable)`
+* Used to auto-generate the documentation used by libopenshot.
 
 #### ImageMagick++ (libMagick++, libMagickWand, libMagickCore)
 
-* http://www.imagemagick.org/script/magick++.php `(Library)`
+* https://www.imagemagick.org/script/magick++.php `(Library)`
 * This library is **optional**, and used to decode and encode images.
 
 #### Catch2 
 
 * https://github.com/catchorg/catch2/ `(Library)`
-* This library is used to compile and execute unit tests for libopenshot. It contains macros and classes used by the test code in the `tests/` directory.
+* Used to compile and execute unit tests for libopenshot. It contains macros and classes used by the test code in the `tests/` directory.
 
 
 ### CMake Flags (Optional)
@@ -102,33 +117,33 @@ git clone https://github.com/OpenShot/libopenshot-audio.git
 
 The source code is divided up into the following folders.
 
-#### `build/`
+#### `bindings/`
 
-* This folder needs to be manually created, and is used by cmake to store the temporary build files, such as makefiles, as well as the final binaries (library and test executables).
+* SWIG definition files for both the Ruby and Python language bindings, used to build the shared library extensions to interface with those languages.
 
 #### `cmake/`
 
-* This folder contains custom modules not included by default in cmake, used to find dependency libraries and headers and determine if these libraries are installed.
+* Custom modules not included by default in cmake, used to find dependency libraries and headers and determine if these libraries are installed.
 
 #### `doc/`
 
-* This folder contains documentation and related files, such as logos and images required by the doxygen auto-generated documentation.
+* Documentation and related files, such as logos and images required by the doxygen auto-generated documentation.
 
-#### `include/`
+#### `examples/`
 
-* This folder contains all headers (*.h) used by libopenshot.
+* Sample code using the library (including the source to `openshot-player`), as well as test media files used by both the unit tests and the example code.
 
 #### `src/`
 
-* This folder contains all source code (*.cpp) used by libopenshot.
+* All source code (`*.cpp`) and headers (`*.h`) for libopenshot.
 
 #### `tests/`
 
-* This folder contains all unit test code.  Each class has it’s own test file (*.cpp), and uses UnitTest++ macros to keep the test code simple and manageable.
+* Unit test code. Tests are organized by class, so for example the unit tests for `src/Frame.cpp` are in `tests/Frame.cpp`. (Not all classes have tests.)
 
 #### `thirdparty/`
 
-* This folder contains code not written by the OpenShot team. For example, jsoncpp, an open-source JSON parser.
+* Bundled source code not written by the OpenShot team. For example, jsoncpp, an open-source JSON parser, is included here for use on systems where it is not available. (A system install will take priority if found.)
 
 ### Install Dependencies
 
@@ -155,6 +170,10 @@ libjsoncpp-dev \
 libzmq3-dev \
 qtbase5-dev \
 libqt5svg5-dev \
+libbabl-dev \
+libopencv-dev \
+libprotobuf-dev \
+protobuf-compiler \
 python3-dev \
 swig \
 libmagick++-dev
